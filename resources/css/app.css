@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type='checkbox']:not(:disabled),
+    input[type='radio']:not(:disabled),
+    [role='button']:not([aria-disabled='true']),
+    [role='tab']:not([aria-disabled='true']) {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    select:disabled,
+    input:disabled {
+        cursor: not-allowed;
+    }
+
+    :focus-visible {
+        outline: 2px solid #2D2D2D;
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .knoll-card {
+        @apply rounded-xl border border-knoll-charcoal/15 bg-knoll-paper shadow-flat;
+    }
+
+    .knoll-btn-primary {
+        @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-knoll-charcoal/20 bg-knoll-blue px-5 py-3 text-sm font-bold text-knoll-charcoal transition duration-200 ease-out hover:-translate-y-0.5 hover:bg-knoll-blue-hover hover:shadow-lifted active:translate-y-0;
+    }
+
+    .knoll-btn-secondary {
+        @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border-[1.5px] border-knoll-charcoal/35 bg-transparent px-5 py-3 text-sm font-bold text-knoll-charcoal transition duration-200 ease-out hover:bg-knoll-charcoal/5;
+    }
+
+    .knoll-input {
+        @apply min-h-[44px] w-full rounded-xl border border-knoll-charcoal/25 bg-white px-3.5 py-2.5 text-sm text-knoll-charcoal placeholder:text-knoll-ink/60 transition duration-150 focus:border-knoll-charcoal focus:ring-2 focus:ring-knoll-blue;
+    }
+
+    .knoll-label {
+        @apply mb-1.5 block text-sm font-bold text-knoll-charcoal;
+    }
+}
+
+/* Penyesuaian tampilan Leaflet agar menyatu dengan tema pastel knolling */
+.laundry-map {
+    z-index: 0;
+    background-color: #E6E6FA;
+}
+
+.laundry-map .leaflet-control-zoom a {
+    background-color: #FDFCFE;
+    color: #2D2D2D;
+    border-color: rgba(45, 45, 45, 0.2);
+}
+
+.laundry-map .leaflet-control-zoom a:hover {
+    background-color: #CBE4F0;
+    color: #2D2D2D;
+}
+
+.laundry-map .leaflet-popup-content-wrapper,
+.laundry-map .leaflet-popup-tip {
+    background-color: #FDFCFE;
+    color: #2D2D2D;
+    border: 1px solid rgba(45, 45, 45, 0.15);
+    box-shadow: 0 6px 20px rgba(45, 45, 45, 0.12);
+}
+
+.knoll-reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 420ms ease-out, transform 420ms ease-out;
+}
+
+.knoll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .knoll-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
